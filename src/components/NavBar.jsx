@@ -9,7 +9,7 @@ export default function Navbar() {
         </Link>
         <div className="navbar-links">
           <Link to="/">Home</Link>
-          <Link to="/checkout">Cart</Link>
+          <Link to="/checkout">Carrinho</Link>
         </div>
         <div className="navbar-auth">
           <div className="navbar-auth-links">
@@ -17,7 +17,7 @@ export default function Navbar() {
               Login
             </Link>
             <Link to="/auth" className="btn btn-primary">
-              Signup
+              Cadastrar
             </Link>
           </div>
         </div>
