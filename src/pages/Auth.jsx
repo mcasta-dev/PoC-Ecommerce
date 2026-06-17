@@ -1,13 +1,12 @@
-import { useContext, useState } from "react";
-import { set, useForm } from "react-hook-form";
-import { AuthContext } from "../context/AuthContext";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-
+import { useAuth } from "../context/AuthContext";
 
 export default function Auth() {
   const [mode, setMode] = useState("signup");
   const [error, setError] = useState("");
-  const { signUp, user, logout, login } = useContext(AuthContext);
+  const { signUp, login } = useAuth();
 
   const {
     register,
@@ -15,10 +14,10 @@ export default function Auth() {
     formState: { errors },
   } = useForm();
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   function onSubmit(data) {
-    setError(null)
+    setError(null);
     let result;
     if (mode === "signup") {
       result = signUp(data.email, data.password);
@@ -26,19 +25,16 @@ export default function Auth() {
       result = login(data.email, data.password);
     }
     if (result.success) {
-      navigate("/")
+      navigate("/");
     } else {
       setError(result.errorMessage);
     }
-    console.log(result)
   }
 
   return (
     <div className="page">
       <div className="container">
         <div className="auth-container">
-          {user && <p>usuário logado com o email {user.email}</p>}
-          <button onClick={() => logout()}>Logout</button>
           <h1 className="page-title">
             {mode === "signup" ? "Registrar-se" : "Entrar"}
           </h1>

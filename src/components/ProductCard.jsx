@@ -6,13 +6,13 @@ export default function ProductCard({product}) {
       <img
         className="product-card-image"
         src={product.image}
-        alt={product.description}
+        alt={product.name}
       />
       <div className="product-card-content">
         <h3 className="product-card-name">{product.name}</h3>
         <p className="product-card-price">R$ {product.price}</p>
         <div className="product-card-actions">
-          <Link className="btn btn-secondary" to="/">
+          <Link className="btn btn-secondary" to={`/products/${product.id}`}>
             Ver detalhes
           </Link>
           <button className="btn btn-primary">Adicionar ao carrinho</button>
